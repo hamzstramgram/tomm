@@ -79,7 +79,7 @@ if [[ -n "$NO_PUBLISH" ]]; then
 fi
 
 git add VERSION
-git commit -q -m "Release $V" || true
+git diff --cached --quiet || git commit -q -m "Release $V"
 git tag "v$V"
 git push -q origin HEAD "v$V"
 gh release create "v$V" $ZIP $DIST/appcast.xml -R $REPO --title "Tomm $V" --notes "$NOTES"
