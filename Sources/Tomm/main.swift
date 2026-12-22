@@ -3,6 +3,7 @@ import ServiceManagement
 import LocalAuthentication
 import UniformTypeIdentifiers
 import UserNotifications
+import Sparkle
 
 // MARK: - Theme (every palette is derived from one hue, see `derivedTheme`)
 
@@ -1281,6 +1282,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     var statusItem: NSStatusItem!
     var dotsMenu: NSMenu!
     var pendingURLs: [URL] = []
+    /// Sparkle: reads SUFeedURL / SUPublicEDKey from Info.plist (set by build-app.sh)
+    let updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
 
     func applicationWillFinishLaunching(_ n: Notification) {
         NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleGetURL(_:withReplyEvent:)),
@@ -1416,6 +1419,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             dl.state = controller.state.dailyThemeID != nil ? .on : .off
             m.addItem(dl)
             m.addItem(.separator())
+            let up = NSMenuItem(title: "Check for Updates…", action: #selector(SPUStandardUpdaterController.checkForUpdates(_:)), keyEquivalent: "")
+            up.target = updater
+            m.addItem(up)
+            let au = NSMenuItem(title: "Update Automatically", action: #selector(toggleAutoUpdate), keyEquivalent: "")
+            au.target = self
+            au.state = updater.updater.automaticallyChecksForUpdates ? .on : .off
+            m.addItem(au)
+            m.addItem(.separator())
             m.addItem(withTitle: "Quit Tomm", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             statusItem.menu = m
             statusItem.button?.performClick(nil)
@@ -1456,6 +1467,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     @objc func toggleDaily() {
         controller.setDailyEnabled(controller.state.dailyThemeID == nil)
         showWindow()
+    }
+
+    @objc func toggleAutoUpdate() {
+        let u = updater.updater
+        u.automaticallyChecksForUpdates.toggle()
+        u.automaticallyDownloadsUpdates = u.automaticallyChecksForUpdates
     }
 
     @objc func toggleLogin() {

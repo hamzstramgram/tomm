@@ -1,3 +1,4 @@
 .build/
 Tomm.app/
 .DS_Store
+dist/
