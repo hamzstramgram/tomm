@@ -11,11 +11,11 @@ if [[ -z "${SIGN_ID:-}" ]]; then
     SIGN_ID=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: [^"]*\)".*/\1/p' | head -1)
     SIGN_ID=${SIGN_ID:--}
 fi
-swift build -c release
+swift build -c release --arch arm64 --arch x86_64   # universal: Apple silicon + Intel
 APP=Tomm.app
 rm -rf $APP && mkdir -p $APP/Contents/MacOS $APP/Contents/Resources $APP/Contents/Frameworks
 cp assets/Tomm.icns $APP/Contents/Resources/Tomm.icns
-cp .build/release/Tomm $APP/Contents/MacOS/Tomm
+cp .build/apple/Products/Release/Tomm $APP/Contents/MacOS/Tomm
 ditto .build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework $APP/Contents/Frameworks/Sparkle.framework
 cat > $APP/Contents/Info.plist <<PL
 <?xml version="1.0" encoding="UTF-8"?>
