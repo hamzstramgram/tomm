@@ -14,7 +14,7 @@ cat > $APP/Contents/Info.plist <<PL
 <key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>Tomm URL</string><key>CFBundleURLSchemes</key><array><string>tomm</string></array></dict></array>
 <key>CFBundleIconFile</key><string>Tomm</string>
 <key>CFBundleName</key><string>Tomm</string>
-<key>CFBundleIdentifier</key><string>local.tomm</string>
+<key>CFBundleIdentifier</key><string>io.github.hamzstramgram.tomm</string>
 <key>CFBundleExecutable</key><string>Tomm</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>0.1</string>
